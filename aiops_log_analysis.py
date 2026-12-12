@@ -35,8 +35,8 @@ model = IsolationForest(contamination=0.1, random_state=42)  # Lower contaminati
 df["anomaly"] = model.fit_predict(df[["level_score", "message_length"]])
 
 # Mark anomalies in a readable format
-df["is_anomaly"] = df["anomaly"].apply(lambda x: "Anomaly" if x == -1 else "Normal")
+df["is_anomaly"] = df["anomaly"].apply(lambda x: "❌ Anomaly" if x == -1 else "✅ Normal")
 
 # Print only detected anomalies
-anomalies = df[df["is_anomaly"] == "Anomaly"]
-print("\nDetected Anomalies:\n", anomalies)
+anomalies = df[df["is_anomaly"] == "❌ Anomaly"]
+print("\n🔍 **Detected Anomalies:**\n", anomalies)
